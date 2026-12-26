@@ -1,0 +1,682 @@
+{
+  "dataset": "AgentInfraCost Open Pricing Benchmark",
+  "version": "2026.12.1",
+  "lastVerified": "2026-12-25",
+  "currency": "USD",
+  "sourceUrl": "https://agentinfracost.com/api/pricing-2026.json",
+  "vendors": [
+    {
+      "id": "tavily",
+      "name": "Tavily AI",
+      "layer": "search",
+      "status": "active",
+      "officialUrl": "https://tavily.com",
+      "pricingUrl": "https://tavily.com/#pricing",
+      "affiliateUrl": "https://tavily.com",
+      "tagline": "Purpose-built AI agent search & RAG chunk extraction API",
+      "billingModel": "Credit-based (PAYG or Monthly Tiers)",
+      "primaryUnit": "1,000 searches",
+      "normalizedBaseRate": 8,
+      "normalizedUnitLabel": "$8.00 / 1k Basic ($5.00–$7.50 on plans)",
+      "billingGranularity": "Per API request (1 credit Basic, 2 credits Advanced)",
+      "freeTier": "1,000 credits/month ($0, no credit card)",
+      "entryPaidPlan": "$30/mo (4,000 credits) or $8/1k PAYG",
+      "maxConcurrencyEntry": "100 RPM (dev) / 1,000 RPM (prod)",
+      "creditRollover": false,
+      "openSourceSelfHost": false,
+      "pricingParams": {
+        "freeMonthlyCredits": 1000,
+        "paygPer1kCredits": 8,
+        "advancedCreditMultiplier": 2,
+        "tiers": [
+          {
+            "name": "Free",
+            "monthlyFee": 0,
+            "includedCredits": 1000,
+            "overagePer1k": 8
+          },
+          {
+            "name": "Project",
+            "monthlyFee": 30,
+            "includedCredits": 4000,
+            "overagePer1k": 7.5
+          },
+          {
+            "name": "Bootstrap",
+            "monthlyFee": 100,
+            "includedCredits": 15000,
+            "overagePer1k": 6.67
+          },
+          {
+            "name": "Growth",
+            "monthlyFee": 500,
+            "includedCredits": 100000,
+            "overagePer1k": 5
+          }
+        ]
+      },
+      "hiddenGotchas": [
+        "Enabling search_depth='advanced' silently doubles consumption to 2 credits per query ($16.00/1k on PAYG).",
+        "Unused monthly subscription credits expire at the end of each billing cycle without rollover.",
+        "Using the /extract endpoint alongside search consumes additional credits per batch of 5 URLs."
+      ],
+      "bestFor": "Drop-in RAG grounding when you want pre-chunked page text without building a separate scraper.",
+      "avoidWhen": "High-volume raw SERP discovery (>1M queries/mo) where Serper.dev + selective scraping costs 75% less."
+    },
+    {
+      "id": "exa",
+      "name": "Exa.ai",
+      "layer": "search",
+      "status": "active",
+      "officialUrl": "https://exa.ai",
+      "pricingUrl": "https://exa.ai/pricing",
+      "affiliateUrl": "https://exa.ai",
+      "tagline": "Semantic neural search engine & full-text retrieval API for LLMs",
+      "billingModel": "Pay-as-you-go prepaid balance",
+      "primaryUnit": "1,000 requests",
+      "normalizedBaseRate": 7,
+      "normalizedUnitLabel": "$4.00 / 1k Lite • $7.00 / 1k Auto+Text",
+      "billingGranularity": "Per request + per-result content add-ons above 10 results",
+      "freeTier": "$10 free credits (~2,500 Lite searches)",
+      "entryPaidPlan": "Pay-as-you-go (No mandatory monthly base fee)",
+      "maxConcurrencyEntry": "5–10 QPS standard (scalable)",
+      "creditRollover": true,
+      "openSourceSelfHost": false,
+      "pricingParams": {
+        "freeMonthlyUsd": 10,
+        "litePer1k": 4,
+        "autoWithTextPer1k": 7,
+        "deepResearchPer1k": 14
+      },
+      "hiddenGotchas": [
+        "Retrieving full text or LLM highlights across >10 results per query triggers additional content extraction charges.",
+        "Deep multi-step Answer/Research endpoints cost $12–$15 per 1,000 calls—more than 3x the Lite search rate.",
+        "Neural embedding search excels on semantic similarity but may need hybrid keyword mode for exact SKU/error strings."
+      ],
+      "bestFor": "Semantic research agents finding conceptually matching documents with clean text included in one API call.",
+      "avoidWhen": "Strict local business or Google-exact SERP rank tracking where Google SERP JSON is required."
+    },
+    {
+      "id": "serper",
+      "name": "Serper.dev",
+      "layer": "search",
+      "status": "active",
+      "officialUrl": "https://serper.dev",
+      "pricingUrl": "https://serper.dev",
+      "affiliateUrl": "https://serper.dev",
+      "tagline": "Ultra-fast, low-cost Google SERP JSON extraction API",
+      "billingModel": "Prepaid credit packs (no monthly subscription)",
+      "primaryUnit": "1,000 queries",
+      "normalizedBaseRate": 1,
+      "normalizedUnitLabel": "$0.30 – $1.00 / 1k Google SERP queries",
+      "billingGranularity": "1 credit per standard Google SERP query (10–100 results)",
+      "freeTier": "2,500 free queries (one-time signup)",
+      "entryPaidPlan": "$50 prepaid pack (50,000 queries = $1.00/1k)",
+      "maxConcurrencyEntry": "50–300 QPS",
+      "creditRollover": true,
+      "openSourceSelfHost": false,
+      "pricingParams": {
+        "packs": [
+          {
+            "name": "Starter 50k",
+            "cost": 50,
+            "queries": 50000,
+            "per1k": 1
+          },
+          {
+            "name": "Standard 500k",
+            "cost": 375,
+            "queries": 500000,
+            "per1k": 0.75
+          },
+          {
+            "name": "Scale 2.5M",
+            "cost": 1250,
+            "queries": 2500000,
+            "per1k": 0.5
+          },
+          {
+            "name": "Enterprise 12.5M",
+            "cost": 3750,
+            "queries": 12500000,
+            "per1k": 0.3
+          }
+        ]
+      },
+      "hiddenGotchas": [
+        "Returns titles, URLs, and short Google snippets only—you must pair it with Jina Reader, Firecrawl, or Crawl4AI to read full page Markdown.",
+        "Prepaid credit packs expire 6 months after purchase if under-utilized.",
+        "Minimum top-up is $50 upfront even if you only consume 5,000 queries a month."
+      ],
+      "bestFor": "High-volume agent search pipelines pairing $0.50/1k SERP discovery with selective URL scraping.",
+      "avoidWhen": "Minimalist prototypes wanting full page Markdown chunks from a single endpoint without a second scraper step."
+    },
+    {
+      "id": "brave-search",
+      "name": "Brave Search API",
+      "layer": "search",
+      "status": "active",
+      "officialUrl": "https://brave.com/search/api/",
+      "pricingUrl": "https://brave.com/search/api/",
+      "affiliateUrl": "https://brave.com/search/api/",
+      "tagline": "Independent web index search API with LLM context endpoints",
+      "billingModel": "Pay-as-you-go with $5/mo recurring free credit",
+      "primaryUnit": "1,000 requests",
+      "normalizedBaseRate": 5,
+      "normalizedUnitLabel": "$5.00 / 1k searches (Data for AI)",
+      "billingGranularity": "Per search call",
+      "freeTier": "$5.00/month credit (~1,000 requests/mo, CC required)",
+      "entryPaidPlan": "$5.00 / 1,000 requests PAYG",
+      "maxConcurrencyEntry": "1 QPS (free) / 20–50 QPS (paid)",
+      "creditRollover": false,
+      "openSourceSelfHost": false,
+      "pricingParams": {
+        "freeMonthlyUsd": 5,
+        "basePer1k": 5,
+        "proContextPer1k": 9
+      },
+      "hiddenGotchas": [
+        "Commercial AI storage/RAG rights require selecting the 'Data for AI' plan ($5–$9/1k) rather than legacy display-only tiers.",
+        "Requires a valid credit card on file even to activate the $5/month free credit tier.",
+        "1 QPS rate limit on the free credit tier bottlenecks parallel multi-query research agents unless upgraded."
+      ],
+      "bestFor": "MCP servers (Claude/Cursor) and privacy-compliant AI apps needing an independent index outside Google/Bing.",
+      "avoidWhen": "Ultra-cheap millions-scale SERP metadata scraping where Serper hits $0.30/1k."
+    },
+    {
+      "id": "perplexity-sonar",
+      "name": "Perplexity Sonar API",
+      "layer": "search",
+      "status": "active",
+      "officialUrl": "https://docs.perplexity.ai",
+      "pricingUrl": "https://docs.perplexity.ai/guides/pricing",
+      "affiliateUrl": "https://www.perplexity.ai",
+      "tagline": "Synthesized grounded answer + citation API powered by Perplexity Search",
+      "billingModel": "Hybrid: Request fee per 1k searches + Input/Output LLM tokens",
+      "primaryUnit": "1,000 grounded answers",
+      "normalizedBaseRate": 7.5,
+      "normalizedUnitLabel": "~$6.50–$8.00 / 1k (Sonar) • ~$18–$28 / 1k (Sonar Pro)",
+      "billingGranularity": "Per request + per 1M input/output tokens",
+      "freeTier": "None ($5/mo credit bundled only with $20 Perplexity Pro consumer plan)",
+      "entryPaidPlan": "Pay-as-you-go ($5/1k requests + $1/$1 per 1M tokens)",
+      "maxConcurrencyEntry": "Tiered by cumulative spend (50+ RPM)",
+      "creditRollover": true,
+      "openSourceSelfHost": false,
+      "pricingParams": {
+        "baseRequestPer1k": 5,
+        "avgTokensAddonPer1k": 2.5,
+        "proEffectivePer1k": 22
+      },
+      "hiddenGotchas": [
+        "Double-meter billing: you pay BOTH a flat per-request search fee ($5–$14/1k depending on search context depth) AND input/output token charges.",
+        "Switching search_context_size from Low to High on Sonar Pro raises the request fee alone from $6/1k to $14/1k before tokens.",
+        "Returns synthesized LLM text + citation URLs rather than raw deterministic search result arrays."
+      ],
+      "bestFor": "Replacing both search retrieval and summarization LLM calls with a single cited-answer endpoint.",
+      "avoidWhen": "Pipelines where your own frontier model (Claude/GPT/Gemini) needs raw unedited Markdown chunks."
+    },
+    {
+      "id": "firecrawl",
+      "name": "Firecrawl",
+      "layer": "scraping",
+      "status": "active",
+      "officialUrl": "https://www.firecrawl.dev",
+      "pricingUrl": "https://www.firecrawl.dev/pricing",
+      "affiliateUrl": "https://www.firecrawl.dev/pricing",
+      "tagline": "Turn entire websites and dynamic SPAs into LLM-ready Markdown or structured JSON",
+      "billingModel": "Monthly credit tiers (unused credits do not roll over)",
+      "primaryUnit": "1,000 scraped pages",
+      "normalizedBaseRate": 0.99,
+      "normalizedUnitLabel": "$0.99 / 1k scrapes (Standard $99/100k) • $3.80 / 1k (Hobby)",
+      "billingGranularity": "1 credit per /scrape; 4–5+ credits for /extract or Stealth proxy",
+      "freeTier": "500–1,000 one-time credits ($0)",
+      "entryPaidPlan": "Hobby $19/mo (5,000 credits) • Standard $99/mo (100,000 credits)",
+      "maxConcurrencyEntry": "20–50 concurrent browsers (Hobby/Standard)",
+      "creditRollover": false,
+      "openSourceSelfHost": true,
+      "pricingParams": {
+        "extractCreditMultiplier": 4,
+        "stealthCreditMultiplier": 5,
+        "tiers": [
+          {
+            "name": "Free",
+            "monthlyFee": 0,
+            "includedCredits": 500
+          },
+          {
+            "name": "Hobby",
+            "monthlyFee": 19,
+            "includedCredits": 5000
+          },
+          {
+            "name": "Standard",
+            "monthlyFee": 99,
+            "includedCredits": 100000
+          },
+          {
+            "name": "Growth",
+            "monthlyFee": 399,
+            "includedCredits": 500000
+          }
+        ]
+      },
+      "hiddenGotchas": [
+        "Structured JSON /extract calls and Stealth anti-bot proxy retries consume 4x to 5x credits per page—shrinking a 100k plan to 20k–25k pages.",
+        "Monthly plan credits reset to zero every 30 days; bursty workloads pay for idle capacity in quiet months.",
+        "Self-hosting the open-source Firecrawl repo omits their proprietary managed anti-bot proxy rotation engine."
+      ],
+      "bestFor": "Fastest zero-maintenance URL-to-Markdown and whole-site /crawl pipelines for production RAG.",
+      "avoidWhen": "Ultra-short static HTML pages where token-metered Jina Reader or self-hosted Crawl4AI costs 80% less."
+    },
+    {
+      "id": "jina-reader",
+      "name": "Jina Reader API",
+      "layer": "scraping",
+      "status": "active",
+      "officialUrl": "https://jina.ai/reader/",
+      "pricingUrl": "https://jina.ai/reader/#pricing",
+      "affiliateUrl": "https://jina.ai/reader/",
+      "tagline": "Prepend r.jina.ai to any URL for instant LLM Markdown, billed by output tokens",
+      "billingModel": "Prepaid output-token packages (no monthly subscription)",
+      "primaryUnit": "1,000 pages (~4M tokens avg)",
+      "normalizedBaseRate": 0.08,
+      "normalizedUnitLabel": "~$0.08 / 1k avg pages ($0.02 per 1M output tokens)",
+      "billingGranularity": "Exact Markdown output token count returned",
+      "freeTier": "10,000,000 free tokens on signup (no CC required)",
+      "entryPaidPlan": "$20 prepaid pack (1 Billion tokens = $0.02/1M tokens)",
+      "maxConcurrencyEntry": "20 RPM (no key) / 200–500 RPM (paid key)",
+      "creditRollover": true,
+      "openSourceSelfHost": true,
+      "pricingParams": {
+        "freeTokens": 10000000,
+        "usdPerMillionTokensEntry": 0.02,
+        "usdPerMillionTokensBulk": 0.0091,
+        "avgTokensPerStandardPage": 4000,
+        "avgTokensPerLongDocPage": 22000
+      },
+      "hiddenGotchas": [
+        "Token-based billing penalizes long pages: scraping a 40,000-token API reference or PDF costs 10x more than a 4,000-token blog post.",
+        "Struggles against aggressive Cloudflare Turnstile or DataDome walls compared to residential-proxy browser fleets.",
+        "Using s.jina.ai (web search + read) consumes tokens across top-5 results simultaneously (~15k–25k tokens per query)."
+      ],
+      "bestFor": "Lowest possible cost for reading standard public web pages, articles, and blogs without monthly lock-in.",
+      "avoidWhen": "Heavily bot-protected e-commerce sites requiring stealth residential browser fingerprints."
+    },
+    {
+      "id": "apify",
+      "name": "Apify",
+      "layer": "scraping",
+      "status": "active",
+      "officialUrl": "https://apify.com",
+      "pricingUrl": "https://apify.com/pricing",
+      "affiliateUrl": "https://apify.com/pricing",
+      "tagline": "Serverless scraping platform with 2,000+ Actors, RAG Web Browser & residential proxies",
+      "billingModel": "Monthly prepaid platform usage credit (Compute Units + Proxy GB)",
+      "primaryUnit": "1,000 scraped pages",
+      "normalizedBaseRate": 2.4,
+      "normalizedUnitLabel": "~$0.60/1k (HTTP) to ~$6.50/1k (Playwright + Resi Proxy)",
+      "billingGranularity": "Actor Compute Units (RAM × hours) + Proxy GB transferred",
+      "freeTier": "$5.00/month recurring free usage credit",
+      "entryPaidPlan": "Starter $39/mo ($0.30/CU, $12.50/GB residential proxy)",
+      "maxConcurrencyEntry": "32GB–128GB parallel Actor RAM pool",
+      "creditRollover": false,
+      "openSourceSelfHost": true,
+      "pricingParams": {
+        "freeMonthlyUsd": 5,
+        "httpCostPer1k": 0.6,
+        "browserResiProxyCostPer1k": 6.5,
+        "starterFee": 39,
+        "scaleFee": 199
+      },
+      "hiddenGotchas": [
+        "Residential proxy bandwidth ($8.00–$12.50/GB) can dwarf compute cost 5-to-1 if you don't block images, CSS, and video requests.",
+        "Marketplace third-party Actors often charge a fixed monthly rental fee ($15–$50/mo) ON TOP of Apify compute usage.",
+        "Unused monthly subscription credit does not roll over to the following month."
+      ],
+      "bestFor": "Scraping tough vertical targets (LinkedIn, Google Maps, Amazon, social feeds) via battle-tested Actors.",
+      "avoidWhen": "Simple clean-URL-to-Markdown conversion where Jina Reader or Firecrawl offers predictable flat unit math."
+    },
+    {
+      "id": "crawl4ai-self-hosted",
+      "name": "Crawl4AI (Self-Hosted)",
+      "layer": "scraping",
+      "status": "active",
+      "officialUrl": "https://github.com/unclecode/crawl4ai",
+      "pricingUrl": "https://github.com/unclecode/crawl4ai",
+      "affiliateUrl": "https://github.com/unclecode/crawl4ai",
+      "tagline": "Open-source LLM-friendly Playwright web crawler & Markdown extractor (DIY VPS benchmark)",
+      "billingModel": "100% Open-Source Software + Cloud VPS & Third-Party Proxy Bandwidth",
+      "primaryUnit": "1,000 scraped pages",
+      "normalizedBaseRate": 0.15,
+      "normalizedUnitLabel": "$18/mo fixed VPS (~$0.05/1k open web • ~$3.50/1k w/ proxies)",
+      "billingGranularity": "Fixed monthly VPS + third-party rotating proxy GB",
+      "freeTier": "100% Free Open-Source (Apache-2.0)",
+      "entryPaidPlan": "~$18/mo (4 vCPU / 8GB Hetzner or DigitalOcean VPS)",
+      "maxConcurrencyEntry": "8–16 concurrent Playwright contexts per 8GB VPS",
+      "creditRollover": true,
+      "openSourceSelfHost": true,
+      "pricingParams": {
+        "baseVpsMonthly": 18,
+        "pagesPerVpsCapacity": 350000,
+        "proxyCostPer1kProtected": 3.5
+      },
+      "hiddenGotchas": [
+        "Orphaned headless Chromium processes will OOM-crash an 8GB VPS within days without strict Docker memory limits and container restarts.",
+        "Once you buy external residential proxies ($3–$6/GB) for protected targets, DIY savings shrink dramatically below 150k pages/mo.",
+        "Engineering maintenance time (1–2 hrs/mo fixing DOM/WAF breaks) easily outweighs Firecrawl's $99/mo plan for small teams."
+      ],
+      "bestFor": "Scraping >250,000 unprotected or datacenter-friendly pages/month where fixed $18 VPS economics dominate.",
+      "avoidWhen": "Lean product teams lacking DevOps appetite to babysit headless Chromium fleets and proxy pools."
+    },
+    {
+      "id": "browserbase",
+      "name": "Browserbase",
+      "layer": "browser",
+      "status": "active",
+      "officialUrl": "https://www.browserbase.com",
+      "pricingUrl": "https://www.browserbase.com/pricing",
+      "affiliateUrl": "https://www.browserbase.com",
+      "tagline": "Enterprise headless browser cloud for Playwright, Puppeteer & Stagehand AI agents",
+      "billingModel": "Tiered subscription bundling browser hours + per-minute overages + proxy GB",
+      "primaryUnit": "1 browser hour",
+      "normalizedBaseRate": 0.12,
+      "normalizedUnitLabel": "$0.10–$0.20 / hr (1-min session minimum) + $10–$12/GB proxy",
+      "billingGranularity": "Billed per minute with a strict 1-MINUTE MINIMUM per session",
+      "freeTier": "1 browser hour/month (3 concurrent, 15-min max session)",
+      "entryPaidPlan": "Developer $20/mo (100 hrs + 1GB proxy) • Startup $99/mo (500 hrs + 5GB proxy)",
+      "maxConcurrencyEntry": "25 concurrent (Developer) / 100 concurrent (Startup)",
+      "creditRollover": false,
+      "openSourceSelfHost": false,
+      "pricingParams": {
+        "minBillableSecondsPerSession": 60,
+        "tiers": [
+          {
+            "name": "Free",
+            "monthlyFee": 0,
+            "includedHours": 1,
+            "includedProxyGb": 0,
+            "overagePerHour": 0.15,
+            "proxyPerGb": 12
+          },
+          {
+            "name": "Developer",
+            "monthlyFee": 20,
+            "includedHours": 100,
+            "includedProxyGb": 1,
+            "overagePerHour": 0.12,
+            "proxyPerGb": 12
+          },
+          {
+            "name": "Startup",
+            "monthlyFee": 99,
+            "includedHours": 500,
+            "includedProxyGb": 5,
+            "overagePerHour": 0.1,
+            "proxyPerGb": 10
+          }
+        ]
+      },
+      "hiddenGotchas": [
+        "1-MINUTE MINIMUM TRAP: Running 60,000 short 15-second Playwright tasks (250 actual hours) bills 60,000 full minutes = 1,000 hours (4x effective cost!).",
+        "Residential proxy traffic costs $10–$12/GB over the tiny 1GB–5GB bundle—loading unblocked images on 20k pages can add $150+ in proxy fees alone.",
+        "Unused bundled browser hours expire every month."
+      ],
+      "bestFor": "Long multi-step authenticated Stagehand/computer-use sessions (>2 mins each) needing session replay & SOC2 compliance.",
+      "avoidWhen": "High-frequency sub-30-second browser checks where per-second billing (Steel.dev or Hyperbrowser) cuts bills by 60%–75%."
+    },
+    {
+      "id": "steel",
+      "name": "Steel.dev",
+      "layer": "browser",
+      "status": "active",
+      "officialUrl": "https://steel.dev",
+      "pricingUrl": "https://steel.dev/pricing",
+      "affiliateUrl": "https://steel.dev",
+      "tagline": "Open-source-backed cloud browser API billed strictly by the second",
+      "billingModel": "Consumption-based per-second billing ($0 base Launch tier)",
+      "primaryUnit": "1 browser hour",
+      "normalizedBaseRate": 0.1,
+      "normalizedUnitLabel": "$0.08–$0.10 / hr (billed by the second) + $6–$10/GB proxy",
+      "billingGranularity": "Exact per-second billing (no 1-minute minimum rounding)",
+      "freeTier": "$0/mo Launch plan (includes initial trial credits; OSS self-hostable)",
+      "entryPaidPlan": "Launch $0/mo ($0.10/hr) • Scale $250/mo ($100 credit incl., $0.08/hr)",
+      "maxConcurrencyEntry": "10 concurrent (Launch) / 100 concurrent (Scale)",
+      "creditRollover": true,
+      "openSourceSelfHost": true,
+      "pricingParams": {
+        "minBillableSecondsPerSession": 1,
+        "launchHourlyRate": 0.1,
+        "launchProxyPerGb": 10,
+        "scaleMonthlyFee": 250,
+        "scaleIncludedCreditUsd": 100,
+        "scaleHourlyRate": 0.08,
+        "scaleProxyPerGb": 6
+      },
+      "hiddenGotchas": [
+        "Launch ($0/mo) tier caps concurrent browsers at 10 and max session length at 15 minutes; lifting those limits jumps straight to the $250/mo Scale plan.",
+        "Residential proxies still add $6–$10/GB if enabled globally across media-heavy sites.",
+        "Self-hosting Steel OSS is free, but CAPTCHA solving and managed residential IP pools remain cloud-paid add-ons."
+      ],
+      "bestFor": "Short bursty browser agent tasks (5–30 seconds) and teams wanting an open-source self-host escape hatch.",
+      "avoidWhen": "Teams needing 25–50 concurrent browsers at <$50/mo commitment (where Browserbase $20 or Hyperbrowser $30 sits between Steel's $0 and $250 tiers)."
+    },
+    {
+      "id": "hyperbrowser",
+      "name": "Hyperbrowser",
+      "layer": "browser",
+      "status": "active",
+      "officialUrl": "https://www.hyperbrowser.ai",
+      "pricingUrl": "https://www.hyperbrowser.ai/pricing",
+      "affiliateUrl": "https://www.hyperbrowser.ai",
+      "tagline": "Millisecond-metered cloud browsers and computer-use agent sessions",
+      "billingModel": "Universal credit system (1,000 credits = $1.00), billed by millisecond",
+      "primaryUnit": "1 browser hour",
+      "normalizedBaseRate": 0.1,
+      "normalizedUnitLabel": "$0.10 / hr (4GB Small, ms billing) • 2x–4x for Larger RAM",
+      "billingGranularity": "Millisecond precision with zero minimum session duration",
+      "freeTier": "5,000 credits (~50 browser hours at base 4GB tier, 1 concurrent)",
+      "entryPaidPlan": "Startup $30/mo (30,000 credits = 300 hrs, 25 concurrent) • Scale $100/mo (100k credits, 100 concurrent)",
+      "maxConcurrencyEntry": "25 concurrent (Startup $30) / 100 concurrent (Scale $100)",
+      "creditRollover": false,
+      "openSourceSelfHost": false,
+      "pricingParams": {
+        "minBillableSecondsPerSession": 0.001,
+        "baseHourlyRate4Gb": 0.1,
+        "mediumRamMultiplier": 2,
+        "largeRamMultiplier": 4,
+        "tiers": [
+          {
+            "name": "Free",
+            "monthlyFee": 0,
+            "includedCreditsUsd": 5,
+            "concurrency": 1
+          },
+          {
+            "name": "Startup",
+            "monthlyFee": 30,
+            "includedCreditsUsd": 30,
+            "concurrency": 25
+          },
+          {
+            "name": "Scale",
+            "monthlyFee": 100,
+            "includedCreditsUsd": 100,
+            "concurrency": 100
+          }
+        ]
+      },
+      "hiddenGotchas": [
+        "Upgrading browser container memory from Small (4GB) to Medium or Large for heavy WebGL/enterprise SPAs multiplies hourly burn 2x ($0.20/hr) to 4x ($0.40/hr).",
+        "Using built-in hosted Computer-Use / Claude agent endpoints deducts LLM action credits out of the same credit pool much faster than raw CDP browser hours.",
+        "Monthly tier credits do not roll over across billing cycles."
+      ],
+      "bestFor": "High-concurrency (25–100 parallel) sub-minute browser tasks needing smooth $30/$100 tier steps without 1-minute rounding.",
+      "avoidWhen": "Memory-hungry browser workloads (>8GB RAM per tab) where 4x instance multipliers push hourly cost to $0.40/hr."
+    },
+    {
+      "id": "airtop",
+      "name": "Airtop (Discontinued)",
+      "layer": "browser",
+      "status": "sunset",
+      "officialUrl": "https://www.airtop.ai",
+      "pricingUrl": "https://www.airtop.ai",
+      "affiliateUrl": "https://www.airtop.ai",
+      "tagline": "[SUNSET 2026] Natural-language cloud browser platform—stopped new signups & upgrades",
+      "billingModel": "Wound down in 2026 (historically $29 / $189 / $558 credit tiers)",
+      "primaryUnit": "1 browser hour (Historical)",
+      "normalizedBaseRate": 0.29,
+      "normalizedUnitLabel": "Discontinued (Migrate to Steel, Browserbase + Stagehand, or Hyperbrowser)",
+      "billingGranularity": "Historical credit consumption per session + AI prompt actions",
+      "freeTier": "Closed to new signups",
+      "entryPaidPlan": "N/A — Stopped accepting new signups & plan upgrades",
+      "maxConcurrencyEntry": "N/A",
+      "creditRollover": false,
+      "openSourceSelfHost": false,
+      "pricingParams": {
+        "discontinued": true,
+        "historicalStarter": 29,
+        "historicalPro": 189
+      },
+      "hiddenGotchas": [
+        "PLATFORM SHUTDOWN: Airtop stopped accepting new signups and plan upgrades in 2026—do not build new production dependencies on Airtop SDKs.",
+        "Legacy Airtop bundled LLM natural-language action fees with browser hours; migrating to raw Steel.dev or Browserbase + your own Gemini/Claude key typically lowers total bill by 45%–65%."
+      ],
+      "bestFor": "Reference benchmark only for teams migrating existing Airtop natural-language browser workflows.",
+      "avoidWhen": "All new projects—migrate immediately to Browserbase + Stagehand, Steel.dev + Browser-Use, or Hyperbrowser."
+    },
+    {
+      "id": "e2b",
+      "name": "E2B",
+      "layer": "sandbox",
+      "status": "active",
+      "officialUrl": "https://e2b.dev",
+      "pricingUrl": "https://e2b.dev/pricing",
+      "affiliateUrl": "https://e2b.dev",
+      "tagline": "Fast-booting Firecracker microVM sandboxes for AI code interpreters & computer use",
+      "billingModel": "Per-second vCPU + GiB RAM wall-clock usage + $150/mo Pro concurrency tier",
+      "primaryUnit": "2 vCPU / 4 GiB Sandbox Hour",
+      "normalizedBaseRate": 0.1656,
+      "normalizedUnitLabel": "$0.1656 / hr (2vCPU/4GB) • $0.000014/vCPU-s + $0.0000045/GiB-s",
+      "billingGranularity": "1-second wall-clock alive time (charges while idle unless paused)",
+      "freeTier": "Hobby $0/mo + $100 one-time compute credit (20 concurrent, 1-hr max session)",
+      "entryPaidPlan": "Hobby $0/mo + usage • Pro $150/mo base fee + usage (100+ concurrent, 24-hr session)",
+      "maxConcurrencyEntry": "20 concurrent (Hobby $0) / 100+ concurrent (Pro $150/mo)",
+      "creditRollover": false,
+      "openSourceSelfHost": true,
+      "pricingParams": {
+        "vcpuPerSec": 0.000014,
+        "ramGibPerSec": 0.0000045,
+        "hobbyMaxConcurrency": 20,
+        "proBaseMonthlyFee": 150,
+        "oneTimeFreeCreditUsd": 100
+      },
+      "hiddenGotchas": [
+        "THE $150/MO CLIFF: Crossing 20 concurrent sandboxes or needing >1-hour session lifetimes forces a $150/mo base platform fee before a single second of compute.",
+        "Wall-clock billing ticks while your sandbox sits idle waiting 40 seconds for an LLM reasoning response—use sandbox pause/resume or pay 3x–5x for idle wait time.",
+        "The $100 Hobby credit is one-time only, not a recurring monthly allowance."
+      ],
+      "bestFor": "Sub-200ms Firecracker microVM cold starts with mature Code Interpreter SDKs for Python/JS agents.",
+      "avoidWhen": "Medium-scale apps needing >20 concurrent sandboxes on tight budgets where Modal ($30/mo free credit) or Daytona ($0 base fee) avoids the $150/mo platform tax."
+    },
+    {
+      "id": "daytona",
+      "name": "Daytona",
+      "layer": "sandbox",
+      "status": "active",
+      "officialUrl": "https://www.daytona.io",
+      "pricingUrl": "https://www.daytona.io/pricing",
+      "affiliateUrl": "https://www.daytona.io",
+      "tagline": "Sub-90ms stateful AI code sandboxes & dev environments with pure usage billing",
+      "billingModel": "Pure per-second consumption ($0 monthly platform fee)",
+      "primaryUnit": "2 vCPU / 4 GiB Sandbox Hour",
+      "normalizedBaseRate": 0.1656,
+      "normalizedUnitLabel": "$0.1656 / hr (2vCPU/4GB) • $0.000014/vCPU-s + $0.0000045/GiB-s ($0 base fee)",
+      "billingGranularity": "Per-second wall-clock active execution",
+      "freeTier": "$200 free compute trial credit ($0/mo base fee)",
+      "entryPaidPlan": "Pay-as-you-go ($0/mo base platform fee + per-second compute)",
+      "maxConcurrencyEntry": "Flexible PAYG scaling without $150/mo gate",
+      "creditRollover": true,
+      "openSourceSelfHost": true,
+      "pricingParams": {
+        "vcpuPerSec": 0.000014,
+        "ramGibPerSec": 0.0000045,
+        "proBaseMonthlyFee": 0,
+        "oneTimeFreeCreditUsd": 200
+      },
+      "hiddenGotchas": [
+        "Raw per-second CPU and RAM unit rates match E2B identically ($0.000014/vCPU-s), so un-terminated persistent workspaces accumulate $120/mo each if auto-stop TTL is disabled.",
+        "Persistent disk/volume storage continues billing per GiB-month even while compute sandboxes are stopped.",
+        "Trial $200 compute credit is one-time rather than recurring monthly."
+      ],
+      "bestFor": "Coding agents needing stateful git workspaces, optional GPU sandboxes, and scaling past 20 concurrent sessions without E2B's $150/mo fee.",
+      "avoidWhen": "Pure CPU batch code execution where Modal's physical-core rates + $30/mo recurring free credit cut compute bills in half."
+    },
+    {
+      "id": "modal",
+      "name": "Modal Sandboxes",
+      "layer": "sandbox",
+      "status": "active",
+      "officialUrl": "https://modal.com",
+      "pricingUrl": "https://modal.com/pricing",
+      "affiliateUrl": "https://modal.com",
+      "tagline": "Serverless container sandboxes billed by physical CPU cores with $30/mo free compute",
+      "billingModel": "Per-second physical core + GiB RAM ($0 Starter plan includes $30/mo recurring credit)",
+      "primaryUnit": "2 vCPU-eq (1 Physical Core) / 4 GiB Hour",
+      "normalizedBaseRate": 0.0791,
+      "normalizedUnitLabel": "$0.0791 / hr (1 Core ≈ 2 vCPU + 4GB) • ~$0.00000655/vCPU-eq-s",
+      "billingGranularity": "Per-second physical core ($0.0000131/core-s) & GiB-s ($0.00000222/GiB-s)",
+      "freeTier": "$30.00/month RECURRING free compute credit on $0 Starter plan",
+      "entryPaidPlan": "Starter $0/mo ($30/mo free usage, up to 100+ containers) • Team $250/mo",
+      "maxConcurrencyEntry": "High serverless container concurrency on $0 Starter plan",
+      "creditRollover": false,
+      "openSourceSelfHost": false,
+      "pricingParams": {
+        "physicalCorePerSec": 0.0000131,
+        "vcpuEquivalentPerSec": 0.00000655,
+        "ramGibPerSec": 0.00000222,
+        "recurringMonthlyFreeCreditUsd": 30,
+        "nonPreemptibleMultiplier": 3
+      },
+      "hiddenGotchas": [
+        "UNIT CONVERSION ADVANTAGE & TRAP: Modal bills physical cores ($0.0000131/core-s = 2 hyperthreaded vCPUs), making base compute ~52% cheaper than E2B—HOWEVER non-preemptible / dedicated profiles can trigger a 3x multiplier.",
+        "Modal bills max(requested_reservation, actual_peak_usage) above a 0.125-core / 128MiB minimum floor.",
+        "Container-based isolation (gVisor) differs slightly from full kernel-level Firecracker microVMs if your agent runs nested Docker daemons."
+      ],
+      "bestFor": "Lowest net monthly sandbox bill: $30/mo recurring free credit covers ~379 hours/month of 2-vCPU-eq / 4GB sandboxes for $0.",
+      "avoidWhen": "Agents requiring full guest-OS kernel customization or Docker-in-Docker privileges exclusive to microVMs."
+    },
+    {
+      "id": "together-sandbox",
+      "name": "Together Code Sandbox",
+      "layer": "sandbox",
+      "status": "active",
+      "officialUrl": "https://www.together.ai",
+      "pricingUrl": "https://www.together.ai/pricing",
+      "affiliateUrl": "https://www.together.ai",
+      "tagline": "Fast VM sandboxes (powered by CodeSandbox microVMs) billed purely by usage",
+      "billingModel": "Pure per-second consumption tied to Together AI account balance",
+      "primaryUnit": "2 vCPU / 4 GiB Sandbox Hour",
+      "normalizedBaseRate": 0.1488,
+      "normalizedUnitLabel": "$0.1488 / hr (2vCPU/4GB) • $0.0446/vCPU-hr + $0.0149/GiB-hr",
+      "billingGranularity": "Per-second microVM active runtime + fast memory hibernation",
+      "freeTier": "Bundled with Together AI initial developer credits",
+      "entryPaidPlan": "Pay-as-you-go ($0/mo base platform fee)",
+      "maxConcurrencyEntry": "Usage-tiered concurrency via Together AI account",
+      "creditRollover": true,
+      "openSourceSelfHost": false,
+      "pricingParams": {
+        "vcpuPerSec": 0.00001239,
+        "ramGibPerSec": 0.00000414,
+        "proBaseMonthlyFee": 0,
+        "oneTimeFreeCreditUsd": 5
+      },
+      "hiddenGotchas": [
+        "Requires routing billing through a unified Together AI developer account balance.",
+        "Like E2B and Daytona, active un-hibernated microVM wall-clock time bills continuously until explicit hibernate/kill or TTL timeout.",
+        "Fewer standalone observability dashboards compared to E2B's dedicated sandbox telemetry UI."
+      ],
+      "bestFor": "Teams already calling open-weight models on Together AI wanting ~10% lower microVM rates than E2B with fast memory snapshots.",
+      "avoidWhen": "Teams seeking $30/mo recurring free compute (Modal) or self-hosted open-source parity (E2B / Daytona)."
+    }
+  ]
+}
