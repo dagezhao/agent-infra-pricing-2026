@@ -1,7 +1,7 @@
 {
   "dataset": "AgentInfraCost Open Pricing Benchmark",
-  "version": "2026.12.1",
-  "lastVerified": "2026-12-25",
+  "version": "2026.12.2",
+  "lastVerified": "2026-12-26",
   "currency": "USD",
   "sourceUrl": "https://agentinfracost.com/api/pricing-2026.json",
   "vendors": [
@@ -228,20 +228,20 @@
       "primaryUnit": "1,000 scraped pages",
       "normalizedBaseRate": 0.99,
       "normalizedUnitLabel": "$0.99 / 1k scrapes (Standard $99/100k) • $3.80 / 1k (Hobby)",
-      "billingGranularity": "1 credit per /scrape; 4–5+ credits for /extract or Stealth proxy",
-      "freeTier": "500–1,000 one-time credits ($0)",
-      "entryPaidPlan": "Hobby $19/mo (5,000 credits) • Standard $99/mo (100,000 credits)",
+      "billingGranularity": "1 credit per /scrape; 5 credits for JSON /extract or Stealth proxy",
+      "freeTier": "1,000 credits/month ($0)",
+      "entryPaidPlan": "Hobby $19/mo (5k cr) • Standard $99/mo (100k cr) • Scale $749/mo (1M cr)",
       "maxConcurrencyEntry": "20–50 concurrent browsers (Hobby/Standard)",
       "creditRollover": false,
       "openSourceSelfHost": true,
       "pricingParams": {
-        "extractCreditMultiplier": 4,
+        "extractCreditMultiplier": 5,
         "stealthCreditMultiplier": 5,
         "tiers": [
           {
             "name": "Free",
             "monthlyFee": 0,
-            "includedCredits": 500
+            "includedCredits": 1000
           },
           {
             "name": "Hobby",
@@ -257,11 +257,16 @@
             "name": "Growth",
             "monthlyFee": 399,
             "includedCredits": 500000
+          },
+          {
+            "name": "Scale",
+            "monthlyFee": 749,
+            "includedCredits": 1000000
           }
         ]
       },
       "hiddenGotchas": [
-        "Structured JSON /extract calls and Stealth anti-bot proxy retries consume 4x to 5x credits per page—shrinking a 100k plan to 20k–25k pages.",
+        "Structured JSON extraction adds +4 credits on top of base scrape = 5 credits/page total (shrinking a 100k Standard plan to 20,000 JSON pages).",
         "Monthly plan credits reset to zero every 30 days; bursty workloads pay for idle capacity in quiet months.",
         "Self-hosting the open-source Firecrawl repo omits their proprietary managed anti-bot proxy rotation engine."
       ],
@@ -377,11 +382,11 @@
       "pricingUrl": "https://www.browserbase.com/pricing",
       "affiliateUrl": "https://www.browserbase.com",
       "tagline": "Enterprise headless browser cloud for Playwright, Puppeteer & Stagehand AI agents",
-      "billingModel": "Tiered subscription bundling browser hours + per-minute overages + proxy GB",
+      "billingModel": "Tiered subscription bundling browser hours + ms overages (1-min session floor) + proxy GB",
       "primaryUnit": "1 browser hour",
       "normalizedBaseRate": 0.12,
-      "normalizedUnitLabel": "$0.10–$0.20 / hr (1-min session minimum) + $10–$12/GB proxy",
-      "billingGranularity": "Billed per minute with a strict 1-MINUTE MINIMUM per session",
+      "normalizedUnitLabel": "$0.10–$0.20 / hr (1-min floor, then ms) + $10–$12/GB proxy",
+      "billingGranularity": "Millisecond tracking with a strict 1-MINUTE MINIMUM floor per session",
       "freeTier": "1 browser hour/month (3 concurrent, 15-min max session)",
       "entryPaidPlan": "Developer $20/mo (100 hrs + 1GB proxy) • Startup $99/mo (500 hrs + 5GB proxy)",
       "maxConcurrencyEntry": "25 concurrent (Developer) / 100 concurrent (Startup)",
@@ -542,7 +547,73 @@
         "Legacy Airtop bundled LLM natural-language action fees with browser hours; migrating to raw Steel.dev or Browserbase + your own Gemini/Claude key typically lowers total bill by 45%–65%."
       ],
       "bestFor": "Reference benchmark only for teams migrating existing Airtop natural-language browser workflows.",
-      "avoidWhen": "All new projects—migrate immediately to Browserbase + Stagehand, Steel.dev + Browser-Use, or Hyperbrowser."
+      "avoidWhen": "All new projects—migrate immediately to Browserbase + Stagehand, Steel.dev + Browser-Use, Kernel, or Hyperbrowser."
+    },
+    {
+      "id": "kernel",
+      "name": "Kernel (kernel.sh)",
+      "layer": "browser",
+      "status": "active",
+      "officialUrl": "https://www.onkernel.com",
+      "pricingUrl": "https://www.onkernel.com/pricing",
+      "affiliateUrl": "https://www.onkernel.com/pricing",
+      "tagline": "Sub-second cloud browsers with $0 idle standby mode and $0.06/hr headless billing",
+      "billingModel": "Per-second active usage ($0 idle standby) + optional monthly tiers",
+      "primaryUnit": "1 headless browser hour",
+      "normalizedBaseRate": 0.06,
+      "normalizedUnitLabel": "$0.06 / hr Headless (1s billed, $0 standby) • $0.48 / hr Headful (8×)",
+      "billingGranularity": "Exact per-second active time ($0.0000167/s headless); $0 charged in standby",
+      "freeTier": "$0/mo Free plan with $5/month recurring compute credits (~83 headless hrs)",
+      "entryPaidPlan": "Free $0/mo ($5 cr) • Hobbyist $30/mo ($10 cr) • Start-Up $200/mo ($50 cr)",
+      "maxConcurrencyEntry": "Tiered concurrency across Free / Hobbyist / Start-Up",
+      "creditRollover": false,
+      "openSourceSelfHost": false,
+      "pricingParams": {
+        "headlessHourlyRate": 0.06,
+        "headfulHourlyRate": 0.48,
+        "gpuHeadfulHourlyRate": 2.88,
+        "freeMonthlyCreditUsd": 5
+      },
+      "hiddenGotchas": [
+        "THE 8× HEADFUL JUMP: Switching from Headless ($0.06/hr) to Headful mode ($0.48/hr) multiplies compute cost by 8×—and Headful+GPU jumps to $2.88/hr (48×).",
+        "Hobbyist ($30/mo) and Start-Up ($200/mo) include only $10 and $50 in usage credits respectively (the rest is platform/concurrency subscription fee).",
+        "Standby mode avoids idle browser billing, but forgetting to enter standby between LLM reasoning loops still meters active seconds."
+      ],
+      "bestFor": "Lowest per-second headless browser compute ($0.06/hr + $5/mo free credit) and agents with long LLM thinking pauses that benefit from $0 standby mode.",
+      "avoidWhen": "Agents requiring full headful GUI rendering where $0.48/hr costs 4×–8× more than Steel.dev, Hyperbrowser, or Browser-Use Cloud."
+    },
+    {
+      "id": "browser-use-cloud",
+      "name": "Browser-Use Cloud",
+      "layer": "browser",
+      "status": "active",
+      "officialUrl": "https://browser-use.com",
+      "pricingUrl": "https://browser-use.com/pricing",
+      "affiliateUrl": "https://browser-use.com/pricing",
+      "tagline": "Managed stealth cloud browsers built for browser-use agents at $0.06/hr + $5/GB proxies",
+      "billingModel": "Pure pay-as-you-go ($0 subscription, $5 min top-up) + proxy bandwidth",
+      "primaryUnit": "1 browser hour",
+      "normalizedBaseRate": 0.06,
+      "normalizedUnitLabel": "$0.06 / hr (1-min min floor) + $5/GB residential proxy (stealth incl.)",
+      "billingGranularity": "Billed per minute with a 1-minute session minimum; $5/GB managed residential proxy",
+      "freeTier": "Pure PAYG ($0/mo subscription; $5 minimum credit top-up)",
+      "entryPaidPlan": "Pay-as-you-go $0/mo base ($0.06/hr browser + $5/GB proxy, $0.20/GB custom proxy)",
+      "maxConcurrencyEntry": "Elastic PAYG concurrency without fixed subscription walls",
+      "creditRollover": true,
+      "openSourceSelfHost": true,
+      "pricingParams": {
+        "minBillableSecondsPerSession": 60,
+        "hourlyRate": 0.06,
+        "residentialProxyPerGb": 5,
+        "customProxyPerGb": 0.2
+      },
+      "hiddenGotchas": [
+        "Enforces a 1-minute minimum per session (a 15-second task bills 60s = $0.001/session, 4× actual time—still cheaper than Browserbase's $0.002/session, but pricier than Kernel/Steel per-second billing on ultra-short tasks).",
+        "Using hosted managed Browser-Use LLM agent steps bills separate per-step orchestration/LLM charges on top of raw $0.06/hr browser time.",
+        "Managed residential proxies cost $5/GB (half of Browserbase's $10–$12/GB), but unblocked media traffic can still dominate bills."
+      ],
+      "bestFor": "Proxy-heavy multi-minute browser agents wanting stealth + CAPTCHA solving included at $0.06/hr and $5/GB proxies with zero monthly subscription.",
+      "avoidWhen": "Ultra-short 5–15 second tasks without proxies where per-second Kernel ($0.06/hr) or Steel.dev ($0.10/hr) avoids the 1-minute minimum."
     },
     {
       "id": "e2b",
@@ -619,31 +690,33 @@
       "officialUrl": "https://modal.com",
       "pricingUrl": "https://modal.com/pricing",
       "affiliateUrl": "https://modal.com",
-      "tagline": "Serverless container sandboxes billed by physical CPU cores with $30/mo free compute",
-      "billingModel": "Per-second physical core + GiB RAM ($0 Starter plan includes $30/mo recurring credit)",
+      "tagline": "Serverless container sandboxes (3× Sandbox multiplier) with $30/mo recurring free compute",
+      "billingModel": "Per-second physical core + GiB RAM (Sandboxes = 3× standard function rate; $30/mo free credit)",
       "primaryUnit": "2 vCPU-eq (1 Physical Core) / 4 GiB Hour",
-      "normalizedBaseRate": 0.0791,
-      "normalizedUnitLabel": "$0.0791 / hr (1 Core ≈ 2 vCPU + 4GB) • ~$0.00000655/vCPU-eq-s",
-      "billingGranularity": "Per-second physical core ($0.0000131/core-s) & GiB-s ($0.00000222/GiB-s)",
-      "freeTier": "$30.00/month RECURRING free compute credit on $0 Starter plan",
-      "entryPaidPlan": "Starter $0/mo ($30/mo free usage, up to 100+ containers) • Team $250/mo",
-      "maxConcurrencyEntry": "High serverless container concurrency on $0 Starter plan",
+      "normalizedBaseRate": 0.2379,
+      "normalizedUnitLabel": "$0.2379 / hr Sandbox (3×: $0.00003942/core-s) • $0.0791 / hr Std Fn (-$30/mo cr)",
+      "billingGranularity": "Per-second burst max(requested, active) — 3× Sandbox rate ($0.00003942/core-s, $0.00000667/GiB-s)",
+      "freeTier": "$30.00/month RECURRING free compute credit (~126 free 2-vCPU/4GB Sandbox hrs/mo)",
+      "entryPaidPlan": "Starter $0/mo ($30/mo free credit, elastic concurrency) • Team $250/mo",
+      "maxConcurrencyEntry": "High serverless container concurrency on $0 Starter plan (no $150 Pro cliff)",
       "creditRollover": false,
       "openSourceSelfHost": false,
       "pricingParams": {
-        "physicalCorePerSec": 0.0000131,
-        "vcpuEquivalentPerSec": 0.00000655,
-        "ramGibPerSec": 0.00000222,
+        "standardPhysicalCorePerSec": 0.0000131,
+        "standardRamGibPerSec": 0.00000222,
+        "sandboxPhysicalCorePerSec": 0.00003942,
+        "sandboxRamGibPerSec": 0.00000667,
+        "sandboxVcpuEquivalentPerSec": 0.00001971,
         "recurringMonthlyFreeCreditUsd": 30,
-        "nonPreemptibleMultiplier": 3
+        "sandboxMultiplier": 3
       },
       "hiddenGotchas": [
-        "UNIT CONVERSION ADVANTAGE & TRAP: Modal bills physical cores ($0.0000131/core-s = 2 hyperthreaded vCPUs), making base compute ~52% cheaper than E2B—HOWEVER non-preemptible / dedicated profiles can trigger a 3x multiplier.",
-        "Modal bills max(requested_reservation, actual_peak_usage) above a 0.125-core / 128MiB minimum floor.",
+        "THE 3× SANDBOX MULTIPLIER TRAP: Modal Sandboxes charge 3× Modal's headline function rates ($0.00003942/physical-core-s = $0.00001971/vCPU-eq-s and $0.00000667/GiB-s = $0.2379/hr for 1 core/4GB), making dedicated sandboxes 41% MORE expensive per vCPU than E2B ($0.000014/vCPU-s) once you pass the $30/mo free credit!",
+        "Modal bills max(requested_reservation, actual_peak_usage) per second—so requesting a tiny baseline reservation (0.25 cores) lets idle LLM-wait sandboxes stay cheaper than E2B's fixed provisioned vCPUs.",
         "Container-based isolation (gVisor) differs slightly from full kernel-level Firecracker microVMs if your agent runs nested Docker daemons."
       ],
-      "bestFor": "Lowest net monthly sandbox bill: $30/mo recurring free credit covers ~379 hours/month of 2-vCPU-eq / 4GB sandboxes for $0.",
-      "avoidWhen": "Agents requiring full guest-OS kernel customization or Docker-in-Docker privileges exclusive to microVMs."
+      "bestFor": "Workloads under ~126 sandbox hrs/mo ($0 net via $30/mo free credit), bursty idle-heavy agents using low baseline reservations, or teams avoiding E2B's $150/mo concurrency cliff.",
+      "avoidWhen": "High-utilization sustained CPU sandboxes (>1,000 hrs/mo at 2+ full cores) where E2B, Daytona ($0.1656/hr), or Together Sandbox ($0.1488/hr) undercuts Modal's 3× sandbox rate ($0.2379/hr)."
     },
     {
       "id": "together-sandbox",
