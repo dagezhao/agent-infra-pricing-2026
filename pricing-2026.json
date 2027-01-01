@@ -1,7 +1,7 @@
 {
   "dataset": "AgentInfraCost Open Pricing Benchmark",
-  "version": "2026.12.2",
-  "lastVerified": "2026-12-26",
+  "version": "2027.01.1",
+  "lastVerified": "2027-01-01",
   "currency": "USD",
   "sourceUrl": "https://agentinfracost.com/api/pricing-2026.json",
   "vendors": [
@@ -601,6 +601,50 @@
       "avoidWhen": "Ultra-short 5–15 second tasks without proxies where per-second Kernel ($0.06/hr) or Steel.dev ($0.10/hr) avoids the 1-minute minimum."
     },
     {
+      "id": "browserless",
+      "name": "Browserless",
+      "layer": "browser",
+      "status": "active",
+      "officialUrl": "https://www.browserless.io",
+      "pricingUrl": "https://www.browserless.io/pricing",
+      "tagline": "Managed Chrome, Firefox & WebKit fleet with 30-second unit billing, BrowserQL, and self-host option",
+      "billingModel": "Unified monthly unit pool (1 unit = 30s browser time; proxies & CAPTCHAs draw from same units)",
+      "primaryUnit": "1 browser hour (120 units)",
+      "normalizedBaseRate": 0.15,
+      "normalizedUnitLabel": "$0.08–$0.15 / hr (billed yearly) • 1 unit / 30s + 6 units/MB resi proxy",
+      "billingGranularity": "30-second increments per connection (1 unit/30s); 6 units/MB resi proxy; 10 units/CAPTCHA",
+      "freeTier": "Free $0/mo with 1,000 units/mo (~8 browser hrs, 2 concurrent, 2-min max session)",
+      "entryPaidPlan": "Prototyping $25/mo yearly ($35 monthly, 20k units) • Starter $140/mo yearly ($200 monthly, 180k units) • Scale $350/mo yearly ($500 monthly, 500k units)",
+      "maxConcurrencyEntry": "2 (Free) / 5–10 (Prototyping) / 30–40 (Starter) / 80–100 (Scale)",
+      "creditRollover": false,
+      "openSourceSelfHost": true,
+      "pricingParams": {
+        "incrementSeconds": 30,
+        "residentialProxyUnitsPerMb": 6,
+        "datacenterProxyUnitsPerMb": 2,
+        "captchaSolveUnits": 10,
+        "prototypingAnnualMonthlyFee": 25,
+        "prototypingMonthlyFee": 35,
+        "prototypingIncludedUnits": 20000,
+        "prototypingOveragePerUnit": 0.002,
+        "starterAnnualMonthlyFee": 140,
+        "starterMonthlyFee": 200,
+        "starterIncludedUnits": 180000,
+        "starterOveragePerUnit": 0.0017,
+        "scaleAnnualMonthlyFee": 350,
+        "scaleMonthlyFee": 500,
+        "scaleIncludedUnits": 500000,
+        "scaleOveragePerUnit": 0.0015
+      },
+      "hiddenGotchas": [
+        "RESIDENTIAL PROXY UNIT BURN: Built-in residential proxies draw 6 units/MB (~6,000 units/GB = $9–$12/GB at overage rates)—just 3.3 GB of unblocked media consumes the entire 20,000-unit Prototyping allowance!",
+        "30-second increments count per browser connection (reconnecting to a kept-alive browser starts a new 30s unit), though it still halves sub-30s rounding waste versus Browserbase's 1-minute floor.",
+        "Monthly billing costs ~40% more than annual pricing ($35/$200/$500 vs $25/$140/$350) and halves Prototyping concurrency from 10 down to 5."
+      ],
+      "bestFor": "Teams wanting a 30-second billing increment, multi-engine support (Chrome/Firefox/WebKit), built-in CAPTCHA solving, BYO proxies, and an open-source Docker self-host path.",
+      "avoidWhen": "Ultra-short 5–15s tasks with heavy residential proxy traffic where per-second Kernel ($0.06/hr) or $5/GB Browser-Use Cloud keeps proxy bills lower."
+    },
+    {
       "id": "e2b",
       "name": "E2B",
       "layer": "sandbox",
@@ -731,6 +775,43 @@
       ],
       "bestFor": "Teams already calling open-weight models on Together AI wanting ~10% lower microVM rates than E2B with fast memory snapshots.",
       "avoidWhen": "Teams seeking $30/mo recurring free compute (Modal) or self-hosted open-source parity (E2B / Daytona)."
+    },
+    {
+      "id": "microsandbox",
+      "name": "microsandbox",
+      "layer": "sandbox",
+      "status": "active",
+      "officialUrl": "https://microsandbox.dev",
+      "pricingUrl": "https://docs.microsandbox.dev/cloud/pricing",
+      "tagline": "Open-source microVM sandboxes with Shared vs Performance cloud compute and 100% credit-backed plans",
+      "billingModel": "Resource-metered CPU + RAM + Root Disk; monthly plans convert 100% into usage credit",
+      "primaryUnit": "2 vCPU / 4 GiB / 16 GiB Disk Hour",
+      "normalizedBaseRate": 0.109,
+      "normalizedUnitLabel": "$0.109 / hr Performance ($0.048/vCPU-hr) • $0.0165 / hr Shared ($0.007/vCPU-hr)",
+      "billingGranularity": "CPU & RAM stop billing immediately on stop; retained root disk, volumes & snapshots keep billing until deleted",
+      "freeTier": "Free $0 with $10 one-time credit (14-day expiry, Shared compute, up to 3 ephemeral sandboxes)",
+      "entryPaidPlan": "Builder $20/mo (100% = $20 usage credit, up to 1,000 running) • Teams $200/mo ($200 credit, up to 10,000 running)",
+      "maxConcurrencyEntry": "3 (Free) / 1,000 running sandboxes (Builder $20/mo) / 10,000 (Teams $200/mo)",
+      "creditRollover": false,
+      "openSourceSelfHost": true,
+      "pricingParams": {
+        "sharedVcpuPerHr": 0.007,
+        "sharedRamGibPerHr": 0.000375,
+        "perfVcpuPerHr": 0.048,
+        "perfRamGibPerHr": 0.003,
+        "rootDiskGibPerHr": 0.0000625,
+        "persistentVolumeGibPerMo": 0.15,
+        "snapshotGibPerMo": 0.08,
+        "builderMonthlyCreditFee": 20,
+        "teamsMonthlyCreditFee": 200
+      },
+      "hiddenGotchas": [
+        "STOPPED STORAGE PERSISTS: CPU and RAM stop billing the moment a sandbox stops, but retained root disks ($0.0000625/GiB-hr ≈ $0.045/GiB-mo), persistent volumes ($0.15/GiB-mo), and snapshots ($0.08/GiB-mo) continue accruing until explicitly deleted.",
+        "Shared ($0.007/vCPU-hr) vs Performance ($0.048/vCPU-hr) spans a ~7× CPU rate difference—shared CPU is ideal for API-waiting agents, while heavy compilation/tests need Performance.",
+        "Monthly plan payments ($20 Builder / $200 Teams) convert 100% into usage credit with no rollover, and Free sandboxes require adding a payment method to enable outbound internet."
+      ],
+      "bestFor": "High-concurrency microVM agents (up to 1,000 concurrent on $20/mo Builder with 100% credit conversion), low-cost Shared CPU dev sandboxes, and teams wanting identical open-source local microVMs.",
+      "avoidWhen": "Tiny hobby workloads under ~126 hrs/mo that run completely free on Modal's $30/mo recurring credit without a $20/mo minimum commitment."
     }
   ]
 }

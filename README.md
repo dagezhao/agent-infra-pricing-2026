@@ -1,11 +1,11 @@
 # AI Agent Infrastructure Pricing Dataset (2026 Benchmark)
 
-> **Open, machine-readable rate cards & hidden billing multipliers across 19 AI Agent Search, Web Scraping, Cloud Browser, and Code Sandbox providers.**
+> **Open, machine-readable rate cards & hidden billing multipliers across 21 AI Agent Search, Web Scraping, Cloud Browser, and Code Sandbox providers.**
 >
 > - **Interactive Calculators & Break-Even Matrices**: [https://agentinfracost.com](https://agentinfracost.com/)
 > - **Live JSON Endpoint**: [https://agentinfracost.com/api/pricing-2026.json](https://agentinfracost.com/api/pricing-2026.json)
 > - **LLM Context Index**: [https://agentinfracost.com/llms.txt](https://agentinfracost.com/llms.txt)
-> - **Dataset Version**: `2026.12.2` (Last Verified: `2026-12-26`)
+> - **Dataset Version**: `2027.01.1` (Last Verified: `2027-01-01`)
 
 ---
 
@@ -20,7 +20,7 @@ Headline pricing pages ("$20/mo", "$0.000014/sec", "100,000 credits") hide the u
 
 ---
 
-## 2026 Master Rate Card Matrix (19 Providers)
+## 2026 Master Rate Card Matrix (21 Providers)
 
 | Provider | Layer | Normalized Unit Rate | Minimum Billing Granularity | Free Tier / Credits | Top Billing Gotcha |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -39,10 +39,12 @@ Headline pricing pages ("$20/mo", "$0.000014/sec", "100,000 credits") hide the u
 | **[Airtop (Discontinued)](https://agentinfracost.com/pricing/airtop/)** | `browser` | Discontinued (Migrate to Steel, Browserbase + Stagehand, or Hyperbrowser) | Historical credit consumption per session + AI prompt actions | Closed to new signups | PLATFORM SHUTDOWN: Airtop stopped accepting new signups and plan upgrades in 2026—do not build new production dependencies on Airtop SDKs. |
 | **[Kernel (kernel.sh)](https://agentinfracost.com/pricing/kernel/)** | `browser` | $0.06 / hr Headless (1s billed, $0 standby) • $0.48 / hr Headful (8×) | Exact per-second active time ($0.0000167/s headless); $0 charged in standby | $0/mo Free plan with $5/month recurring compute credits (~83 headless hrs) | THE 8× HEADFUL JUMP: Switching from Headless ($0.06/hr) to Headful mode ($0.48/hr) multiplies compute cost by 8×—and Headful+GPU jumps to $2.88/hr (48×). |
 | **[Browser-Use Cloud](https://agentinfracost.com/pricing/browser-use-cloud/)** | `browser` | $0.06 / hr (1-min min floor) + $5/GB residential proxy (stealth incl.) | Billed per minute with a 1-minute session minimum; $5/GB managed residential proxy | Pure PAYG ($0/mo subscription; $5 minimum credit top-up) | Enforces a 1-minute minimum per session (a 15-second task bills 60s = $0.001/session, 4× actual time—still cheaper than Browserbase's $0.002/session, but pricier than Kernel/Steel per-second billing on ultra-short tasks). |
+| **[Browserless](https://agentinfracost.com/pricing/browserless/)** | `browser` | $0.08–$0.15 / hr (billed yearly) • 1 unit / 30s + 6 units/MB resi proxy | 30-second increments per connection (1 unit/30s); 6 units/MB resi proxy; 10 units/CAPTCHA | Free $0/mo with 1,000 units/mo (~8 browser hrs, 2 concurrent, 2-min max session) | RESIDENTIAL PROXY UNIT BURN: Built-in residential proxies draw 6 units/MB (~6,000 units/GB = $9–$12/GB at overage rates)—just 3.3 GB of unblocked media consumes the entire 20,000-unit Prototyping allowance! |
 | **[E2B](https://agentinfracost.com/pricing/e2b/)** | `sandbox` | $0.1656 / hr (2vCPU/4GB) • $0.000014/vCPU-s + $0.0000045/GiB-s | 1-second wall-clock alive time (charges while idle unless paused) | Hobby $0/mo + $100 one-time compute credit (20 concurrent, 1-hr max session) | THE $150/MO CLIFF: Crossing 20 concurrent sandboxes or needing >1-hour session lifetimes forces a $150/mo base platform fee before a single second of compute. |
 | **[Daytona](https://agentinfracost.com/pricing/daytona/)** | `sandbox` | $0.1656 / hr (2vCPU/4GB) • $0.000014/vCPU-s + $0.0000045/GiB-s ($0 base fee) | Per-second wall-clock active execution | $200 free compute trial credit ($0/mo base fee) | Raw per-second CPU and RAM unit rates match E2B identically ($0.000014/vCPU-s), so un-terminated persistent workspaces accumulate $120/mo each if auto-stop TTL is disabled. |
 | **[Modal Sandboxes](https://agentinfracost.com/pricing/modal/)** | `sandbox` | $0.2379 / hr Sandbox (3×: $0.00003942/core-s) • $0.0791 / hr Std Fn (-$30/mo cr) | Per-second burst max(requested, active) — 3× Sandbox rate ($0.00003942/core-s, $0.00000667/GiB-s) | $30.00/month RECURRING free compute credit (~126 free 2-vCPU/4GB Sandbox hrs/mo) | THE 3× SANDBOX MULTIPLIER TRAP: Modal Sandboxes charge 3× Modal's headline function rates ($0.00003942/physical-core-s = $0.00001971/vCPU-eq-s and $0.00000667/GiB-s = $0.2379/hr for 1 core/4GB), making dedicated sandboxes 41% MORE expensive per vCPU than E2B ($0.000014/vCPU-s) once you pass the $30/mo free credit! |
 | **[Together Code Sandbox](https://agentinfracost.com/pricing/together-sandbox/)** | `sandbox` | $0.1488 / hr (2vCPU/4GB) • $0.0446/vCPU-hr + $0.0149/GiB-hr | Per-second microVM active runtime + fast memory hibernation | Bundled with Together AI initial developer credits | Requires routing billing through a unified Together AI developer account balance. |
+| **[microsandbox](https://agentinfracost.com/pricing/microsandbox/)** | `sandbox` | $0.109 / hr Performance ($0.048/vCPU-hr) • $0.0165 / hr Shared ($0.007/vCPU-hr) | CPU & RAM stop billing immediately on stop; retained root disk, volumes & snapshots keep billing until deleted | Free $0 with $10 one-time credit (14-day expiry, Shared compute, up to 3 ephemeral sandboxes) | STOPPED STORAGE PERSISTS: CPU and RAM stop billing the moment a sandbox stops, but retained root disks ($0.0000625/GiB-hr ≈ $0.045/GiB-mo), persistent volumes ($0.15/GiB-mo), and snapshots ($0.08/GiB-mo) continue accruing until explicitly deleted. |
 
 ---
 
